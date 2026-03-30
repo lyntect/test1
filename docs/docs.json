@@ -81,6 +81,34 @@
             ]
           },
           {
+            "group": "AI",
+            "pages": [
+              "ai/prompts",
+              {
+                "group": "Agents",
+                "pages": [
+                  "ai-chat/overview",
+                  "ai-chat/quick-start",
+                  "ai-chat/backend",
+                  "ai-chat/frontend",
+                  "ai-chat/types",
+                  "ai-chat/features",
+                  "ai-chat/compaction",
+                  "ai-chat/pending-messages",
+                  "ai-chat/background-injection",
+                  {
+                    "group": "Patterns",
+                    "pages": [
+                      "ai-chat/patterns/database-persistence",
+                      "ai-chat/patterns/code-sandbox"
+                    ]
+                  },
+                  "ai-chat/reference"
+                ]
+              }
+            ]
+          },
+          {
             "group": "Configuration",
             "pages": [
               "config/config-file",
@@ -733,6 +761,10 @@
     {
       "source": "/insights/metrics",
       "destination": "/observability/dashboards"
+    },
+    {
+      "source": "/guides/ai-chat",
+      "destination": "/ai-chat/overview"
     }
   ]
 }
