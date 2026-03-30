@@ -251,7 +251,7 @@ export class RunEngineTriggerTaskService {
           })
         : undefined;
 
-      const { queueName, lockedQueueId } = await this.queueConcern.resolveQueueProperties(
+      const { queueName, lockedQueueId, taskKind } = await this.queueConcern.resolveQueueProperties(
         triggerRequest,
         lockedToBackgroundWorker ?? undefined
       );
@@ -301,6 +301,7 @@ export class RunEngineTriggerTaskService {
         triggerAction,
         rootTriggerSource: parentAnnotations?.rootTriggerSource ?? triggerSource,
         rootScheduleId: parentAnnotations?.rootScheduleId || options.scheduleId || undefined,
+        taskKind: taskKind ?? "STANDARD",
       };
 
       try {

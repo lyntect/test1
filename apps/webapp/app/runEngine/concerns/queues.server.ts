@@ -73,6 +73,7 @@ export class DefaultQueueManager implements QueueManager {
   ): Promise<QueueProperties> {
     let queueName: string;
     let lockedQueueId: string | undefined;
+    let taskKind: string | undefined;
 
     // Determine queue name based on lockToVersion and provided options
     if (lockedBackgroundWorker) {
@@ -134,6 +135,7 @@ export class DefaultQueueManager implements QueueManager {
         // Use the task's default queue name
         queueName = lockedTask.queue.name;
         lockedQueueId = lockedTask.queue.id;
+        taskKind = lockedTask.triggerSource;
       }
     } else {
       // Task is not locked to a specific version, use regular logic
@@ -146,6 +148,20 @@ export class DefaultQueueManager implements QueueManager {
 
       // Get queue name using the helper for non-locked case (handles provided name or finds default)
       queueName = await this.getQueueName(request);
+
+      // Look up task kind for non-locked path
+      const worker = await findCurrentWorkerFromEnvironment(request.environment, this.prisma);
+      if (worker) {
+        const taskForKind = await this.prisma.backgroundWorkerTask.findFirst({
+          where: {
+            workerId: worker.id,
+            runtimeEnvironmentId: request.environment.id,
+            slug: request.taskId,
+          },
+          select: { triggerSource: true },
+        });
+        taskKind = taskForKind?.triggerSource;
+      }
     }
 
     // Sanitize the final determined queue name once
@@ -161,6 +177,7 @@ export class DefaultQueueManager implements QueueManager {
     return {
       queueName,
       lockedQueueId,
+      taskKind,
     };
   }
 
